@@ -20,10 +20,10 @@ def colocate(h, u, H, g, c) -> None:
     '''
     nx = len(h)
     #Calculate h first
-    for i in (nx):
+    for i in range(nx):
         h[i] = h[i] - H/(2*c) * (u[(i+1)%nx] - u[(i-1)%nx])
     #Then calculate u
-    for i in (nx):
+    for i in range(nx):
         u[i] = u[i] - g/(2*c) * (h[(i+1)%nx] - h[(i-1)%nx])
     #Return nothing
     return None
@@ -45,11 +45,11 @@ def stagger(h, u, H, g, c):
     #Arrays are still the same length, index so u[i] = u(i+1/2) 
     nx = len(h)
     #Calculate h first
-    for i in (nx):
-        h[i] = h[i] - (H/c) * (u[(i)%nx] - u[(i-1)%nx])
+    for i in range(nx):
+        h[i] = h[i] - (H/c) * (u[(i)] - u[(i-1)%nx])
     #Then calculate u
-    for i in (nx):
-        u[i] = u[i] - (g/c) * (h[(i+1)%nx] - h[(i)%nx])
+    for i in range(nx):
+        u[i] = u[i] - (g/c) * (h[(i+1)%nx] - h[(i)])
     #Return nothing
     return None
 

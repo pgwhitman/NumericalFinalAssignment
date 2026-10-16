@@ -16,6 +16,6 @@ def grid_init(x):
     h = np.zeros(nx)
     u = np.zeros(nx)
     for i in range(nx):
-        h[i] = (-1)^i #Check this indexes correctly etc.
+        h[i] = (-1)**i #Check this indexes correctly etc.
     return h, u
 
