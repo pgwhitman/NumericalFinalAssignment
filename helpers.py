@@ -49,3 +49,15 @@ def l2error(h, h_x):
     phiError = h - h_x
     l2 = np.sqrt(np.sum(phiError**2)/np.sum(h_x**2))
     return l2
+
+def hump(x, a, b, mean, pert):
+
+    return  mean + pert*np.where((x > a) & (x < b), 0.5*(1 - np.cos(2*np.pi*(x - a)/(b-a))), 0.)
+
+def initialise(physical, numerical, initial, h_func, u_func):
+    
+    h = h_func(numerical.x, initial.a_h, initial.b_h, physical.H, initial.hp)
+
+    u = u_func(numerical.x, initial.a_u, initial.b_u, physical.U, initial.up)
+
+    return h, u
