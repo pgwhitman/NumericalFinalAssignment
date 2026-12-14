@@ -69,6 +69,7 @@ def stagger(h, u, H, g, dx, dt, alpha=0.5, t=0.0, A=0.0, omega=0.1, j0=None):
     '''
     Advances the linearised one-dimensional shallow water equations
     by one timestep using a forward-backward scheme on a staggered grid.
+    Index so u[i] = u(i+1/2) 
 
     Parameters
     ----------

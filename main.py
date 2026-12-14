@@ -56,7 +56,7 @@ resolutionErrors(
     init=lambda x, L: exp_sin(x, L),
     schemes=[colocate, stagger, semi_implicit],
     outFile="resolution_errors_exp_sin1.pdf",
-    nx = [16, 32, 64, 128, 256],
+    nx = [32, 64, 128, 256],
     H=10e3,
     g=10.0,
     endTime=0.25*8e6 / np.sqrt(10 * 10e3),

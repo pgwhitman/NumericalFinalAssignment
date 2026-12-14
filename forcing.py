@@ -49,7 +49,7 @@ def plot_forced_response(schemes, outfile, nx, nt, endTime, H, g,
         using each numerical scheme.
     '''
 
-
+    #Derive parameters and colours
     cols = ['blue', 'orange', 'green', 'red']
     L = xLim[1] - xLim[0]
     dx = L / nx
@@ -59,9 +59,11 @@ def plot_forced_response(schemes, outfile, nx, nt, endTime, H, g,
 
     print(f"Courant number: {C:.4f}")
 
+    #Default forcing location to halfway along domain if not specified
     if j0 is None:
         j0 = nx // 2
 
+    #Initialise x-array
     x = np.linspace(xLim[0], xLim[1], nx, endpoint=False)
 
     # Store final height profiles
@@ -91,6 +93,7 @@ def plot_forced_response(schemes, outfile, nx, nt, endTime, H, g,
 
     ax.set_xlabel('x', fontsize=13)
     ax.set_ylabel('h', fontsize=13)
+    #Title is T_end/2 as we are running to an endtime that is half a revolution
     ax.set_title(f'Response to localised oscillating forcing at $t = T_{{end}}/2$')
     ax.legend(fontsize=13)
     #ax.grid(alpha=0.3)

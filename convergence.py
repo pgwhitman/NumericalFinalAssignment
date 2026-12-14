@@ -58,7 +58,7 @@ def resolutionErrors(init, schemes, outFile, nx, H, g,
     None
     '''
 
-    # Constant parameters
+    # Numerical parameters
     L = xLim[1] - xLim[0]
     wave_speed = np.sqrt(g * H)
 
@@ -77,9 +77,12 @@ def resolutionErrors(init, schemes, outFile, nx, H, g,
     # Loop over resolutions
     for n in range(len(nx)):
 
+        #Derive parameters
         dx = L / nx[n]
         dt = courant * dx / wave_speed
 
+        #nt should be an integer due to the design of the input parameters - this flags
+        # if this has been done incorrectly
         nt = endTime / dt
         if not np.isclose(nt, round(nt)):
             raise ValueError(f"nt must be an integer, but calculated nt = {nt}")
@@ -89,6 +92,7 @@ def resolutionErrors(init, schemes, outFile, nx, H, g,
 
         delta_x[n] = dx
 
+        #Initialise x array
         x = np.linspace(xLim[0], xLim[1], nx[n], endpoint=False)
 
         C = wave_speed * dt / dx
@@ -106,9 +110,11 @@ def resolutionErrors(init, schemes, outFile, nx, H, g,
             h = h0.copy()
             u = u0.copy()
 
+            #Propagate in time
             for t in range(nt):
                 scheme(h, u, H, g, dx, dt, alpha)
 
+            #Calculate and store errors
             l2errors_h[n, i] = l2error(h, h_an)
 
     # Plot errors
@@ -116,6 +122,7 @@ def resolutionErrors(init, schemes, outFile, nx, H, g,
 
     for i, scheme in enumerate(schemes):
 
+        #Find 'n', the order of the error from the log-log plot
         rate_h = np.polyfit(
             np.log(delta_x), np.log(l2errors_h[:, i]), 1
         )[0]

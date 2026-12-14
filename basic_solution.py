@@ -4,10 +4,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from helpers import l2error
 
-def solve(scheme, nt, endTime, nx, L, g, H, init, outfile, alpha=0.5):
+def colour_solution(scheme, nt, endTime, nx, L, g, H, init, outfile, alpha=0.5):
     """
     Solves the linearised shallow-water equations using a supplied
-    numerical scheme and plots the height profile at each timestep.
+    numerical scheme and plots the height profile at each timestep
+    using a colour gradient to show the time evolution.
 
     Parameters
     ----------
@@ -63,9 +64,9 @@ def solve(scheme, nt, endTime, nx, L, g, H, init, outfile, alpha=0.5):
 
     # Time integration
     for it in range(nt):
-
         scheme(h, u, H, g, dx, dt, alpha=alpha)
 
+        #Plot h at each time
         ax.plot(
             x,
             h,
@@ -80,7 +81,6 @@ def solve(scheme, nt, endTime, nx, L, g, H, init, outfile, alpha=0.5):
 
     plt.tight_layout()
     plt.savefig(f"plots/{outfile}.png")
-    plt.show()
 
     return h, u
 
@@ -138,7 +138,7 @@ def plot_solution(init, schemes, outfile, nx, nt, endTime, H, g, xLim = [0, 1], 
     print(f"Courant number: {C:.4f}")
     
     #Initialise x-array:
-    x = np.arange(xLim[0], xLim[1], dx)
+    x = np.linspace(xLim[0], xLim[1], nx, endpoint=False)
 
     #Initialise figure
     fig, (ax_h, ax_u) = plt.subplots(2, 1, sharex=True)
@@ -148,7 +148,7 @@ def plot_solution(init, schemes, outfile, nx, nt, endTime, H, g, xLim = [0, 1], 
     ax_h.plot(x, init(x, L)[0], color="black", label="Analytic")
     ax_u.plot(x, init(x, L)[1], color="black", label="Analytic")
 
-    #Loop over schemes and over time - schemes outer loop for sure
+    #Loop over schemes and over time
     for scheme, cols in zip(schemes, cols):
         #Initialise oscillation
         h, u = init(x, L)

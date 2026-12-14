@@ -83,7 +83,7 @@ def courantErrors(
 
         print(f'Courant number = {C:.6f}')
 
-        # Set initial conditions
+        # Set initial conditions and calculate analytic solution at endtime
         h0, u0 = init(x, xLim[1] - xLim[0])
         h_an, u_an = analytic_solution(x, endTime, L, g, H, init)
 

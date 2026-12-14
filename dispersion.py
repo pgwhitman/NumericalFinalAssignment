@@ -43,6 +43,11 @@ def numerical_dispersion(scheme, staggered, H, g, dx, dt, alpha=0.5,
         corresponding to the positive-frequency branch of the numerical
         dispersion relation.
     '''
+
+    # Construct Fourier modes across the range of resolvable wavenumbers.
+    # Both height and velocity are considered, as they are coupled in the
+    # shallow-water equations and together determine the dispersion relation.
+
     c = np.sqrt(g * H)
     modes = np.arange(1, N//2 + 1)
     theta = 2 * np.pi * modes / N
@@ -57,6 +62,8 @@ def numerical_dispersion(scheme, staggered, H, g, dx, dt, alpha=0.5,
     omega_dt = np.zeros(len(theta))
 
     for m in range(len(theta)):
+        # Construct the 2x2 amplification matrix by advancing two
+        # independent Fourier basis solutions through one timestep.
         A = np.zeros((2, 2), dtype=complex)
 
         # First basis vector: h Fourier mode, u=0
@@ -73,6 +80,8 @@ def numerical_dispersion(scheme, staggered, H, g, dx, dt, alpha=0.5,
         A[0, 1] = np.mean(h * np.conj(phase_h[m]))
         A[1, 1] = np.mean(u * np.conj(phase_u[m]))
 
+        # Eigenvalue arguments give the phase shifts per timestep,
+        # from which the positive-frequency branch is extracted.
         eigenvalues = np.linalg.eigvals(A)
         angles = np.angle(eigenvalues)
 
@@ -117,13 +126,18 @@ def plot_dispersion(configs, outFile, H, g, courant=0.5,
         Saves a plot comparing the numerical dispersion relations
         with the exact continuous dispersion relation.
     '''
+
+    #Derive parameters
     c = np.sqrt(g * H)
     dt = courant * dx / c
 
-    cols = plt.cm.viridis(np.linspace(0, 1, len(configs)))
+    #Colours
+    cols = ['blue', 'orange', 'green', 'cyan', 'magenta',
+                'brown', 'purple', 'pink', 'red', 'gray']
 
     plt.figure(figsize=(8, 5))
 
+    #Calculate numerical dispersion relation for each scheme and plot
     for (scheme, staggered, label), colour in zip(configs, cols):
         theta, omega_dt = numerical_dispersion(
             scheme, staggered, H, g, dx, dt,
@@ -138,6 +152,7 @@ def plot_dispersion(configs, outFile, H, g, courant=0.5,
 
     plt.plot(theta_exact, omega_exact, 'k--', label='Exact')
 
+    #Show grid-scale
     plt.axvline(np.pi, color='gray', linestyle=':', label='Grid scale')
 
     plt.xlabel(r'$k\Delta x$', fontsize=13)
